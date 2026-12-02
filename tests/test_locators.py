@@ -1,4 +1,3 @@
-"""Проверяет, что каждый локатор находит элемент на живом сайте."""
 import pytest
 
 from locators.locators import ALL, BASE_URL
@@ -16,7 +15,7 @@ def test_locator_finds_element(driver, page, by, value):
     if driver.current_url.rstrip("/") != url.rstrip("/"):
         driver.get(url)
     elements = driver.find_elements(by, value)
-    assert elements, f"Не найдено: {by}={value!r} на {url}"
+    assert elements, f"Not found: {by}={value!r} on {url}"
 
 
 def test_ten_locators_per_strategy():
